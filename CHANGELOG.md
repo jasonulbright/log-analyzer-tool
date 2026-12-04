@@ -3,6 +3,12 @@
 All notable changes to Log Analyzer Tool are documented in this
 file.
 
+## [Unreleased]
+
+### Fixed
+
+- Read collection members when the ConfigMgr console saved one site twice.
+
 ## [1.0.0] - 2026-05-02
 
 Log Analyzer Tool (LAT) is a rule-driven triage shell for MECM client

@@ -157,7 +157,13 @@ function Resolve-DeviceList {
             if (-not (Get-Module ConfigurationManager -ErrorAction SilentlyContinue)) {
                 $cmModule = Join-Path $env:SMS_ADMIN_UI_PATH '..\ConfigurationManager.psd1'
                 if (Test-Path $cmModule) {
-                    Import-Module $cmModule -ErrorAction Stop
+                    # The module makes a site drive for each saved connection of the console while it loads. Two saved
+                    # connections of one site give "A drive with the name '<code>' already exists". That error must not
+                    # stop the work. The cmdlets decide.
+                    Import-Module $cmModule -ErrorAction SilentlyContinue -ErrorVariable importErrors
+                    if (-not (Get-Command -Name Get-CMSite -ErrorAction SilentlyContinue)) {
+                        throw ('The ConfigurationManager module did not load from {0}. {1}' -f $cmModule, (@($importErrors) -join '; '))
+                    }
                 } else {
                     throw "ConfigurationManager module not found at expected path."
                 }
